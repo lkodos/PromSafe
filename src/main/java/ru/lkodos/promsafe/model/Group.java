@@ -5,24 +5,24 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
-@Table(name = "sections")
+@Table(name = "groups")
 @NoArgsConstructor
 @Getter
 @Setter
-public class Section {
+public class Group {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "name", nullable = false, unique = true, length = 10000)
+    @Column(name = "group_name", nullable = false, unique = true, length = 10000)
     private String name;
 
-    @OneToMany(mappedBy = "section")
-    List<Question> questions = new ArrayList<>();
+    @ManyToMany(mappedBy = "groups")
+    private Set<Question> questions = new HashSet<>();
 }

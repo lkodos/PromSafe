@@ -20,8 +20,8 @@ public class Answer {
     @Column(name = "answer", nullable = false, length = 10000)
     private String text;
 
-    @Column(name = "is_correct", nullable = false)
-    private boolean correct;
+    @Column(name = "is_correct", nullable = true)
+    private Boolean correct;
 
     @ManyToOne
     @JoinColumn(name = "question_id", nullable = false)
