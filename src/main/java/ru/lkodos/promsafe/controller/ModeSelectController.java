@@ -32,6 +32,9 @@ public class ModeSelectController {
         model.addAttribute("questionCount", allQuestions.size());
         model.addAttribute("currentQuestion", 1);
         model.addAttribute("question", allQuestions.getFirst().getText());
+
+        System.out.println(action);
+
         return action;
     }
 }
