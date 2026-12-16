@@ -23,6 +23,6 @@ public class Topic {
     @Column(name = "topic", nullable = false, length = 10000)
     private String name;
 
-    @OneToMany(mappedBy = "topic")
+    @OneToMany(mappedBy = "topic", fetch = FetchType.LAZY)
     private List<Question> questions = new ArrayList<>();
 }

@@ -20,10 +20,10 @@ public class Answer {
     @Column(name = "answer", nullable = false, length = 10000)
     private String text;
 
-    @Column(name = "is_correct", nullable = true)
+    @Column(name = "is_correct")
     private Boolean correct;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "question_id", nullable = false)
     private Question question;
 }

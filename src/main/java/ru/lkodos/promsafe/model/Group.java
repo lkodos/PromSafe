@@ -23,6 +23,6 @@ public class Group {
     @Column(name = "group_name", nullable = false, unique = true, length = 10000)
     private String name;
 
-    @ManyToMany(mappedBy = "groups")
+    @ManyToMany(mappedBy = "groups", fetch = FetchType.LAZY)
     private Set<Question> questions = new HashSet<>();
 }
