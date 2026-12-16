@@ -13,8 +13,8 @@
             (S5) V. Работники организаций потребителей электрической энергии
         </summary>
         <div th:each="group : ${groups}" class="mode-form__row">
-            <input type="radio" id="section" th:id="${group.id}" name="section" th:value="${group.id}" class="mode-form__radio" required>
-            <label for="section" th:for="${group.id}" class="mode-form__label" th:text="${group.name}"></label>
+            <input type="radio" id="group" th:id="${group.id}" name="section" th:value="${group.id}" class="mode-form__radio" required>
+            <label for="group" th:for="${group.id}" class="mode-form__label" th:text="${group.name}"></label>
         </div>
     </details>
     <div class="mode-form__actions">
