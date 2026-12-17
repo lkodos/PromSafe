@@ -20,9 +20,10 @@ public class Group {
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "group_name", nullable = false, unique = true, length = 10000)
+    @Column(name = "group_name", nullable = false, unique = true, length = 1000)
     private String name;
 
     @ManyToMany(mappedBy = "groups", fetch = FetchType.LAZY)
+    @OrderBy("id ASC")
     private Set<Question> questions = new HashSet<>();
 }

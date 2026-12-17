@@ -20,7 +20,7 @@ public class Topic {
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "topic", nullable = false, length = 10000)
+    @Column(name = "topic", nullable = false, length = 1000)
     private String name;
 
     @OneToMany(mappedBy = "topic", fetch = FetchType.LAZY)
